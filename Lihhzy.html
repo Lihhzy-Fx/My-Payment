@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Payment Lihhzy - Bayar Cepat & Aman</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --card: #13131a;
+      --primary: #6366f1;
+      --accent: #22d3ee;
+      --dana: #108ee9;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(ellipse at top, #1e1b4b, var(--bg));
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .container { max-width: 480px; margin: 0 auto; padding: 1.5rem 1rem; }
+    .header { text-align: center; margin-bottom: 2rem; }
+    .logo {
+      font-size: 1.8rem; font-weight: 700;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .logo span { font-size: 0.85rem; display: block; color: var(--muted); font-weight: 400; margin-top: 0.2rem; }
+    .card {
+      background: rgba(19, 19, 26, 0.8);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+    .card h2 { font-size: 1.1rem; margin-bottom: 1rem; color: var(--accent); }
+    .input-group { margin-bottom: 1rem; }
+    .input-group label { display: block; font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--muted); }
+    .input-group input {
+      width: 100%; padding: 0.9rem 1rem; border-radius: 12px;
+      background: #0f0f15; border: 1px solid #2d2d3d;
+      color: var(--text); font-size: 1rem; font-family: inherit;
+    }
+    .input-group input:focus { outline: 2px solid var(--primary); }
+    .payment-method {
+      display: grid; 
+      grid-template-columns: repeat(2, 1fr); 
+      gap: 0.8rem; 
+      margin: 1rem 0;
+    }
+    .method {
+      border: 2px solid #2d2d3d; 
+      border-radius: 12px; 
+      padding: 0.8rem 0.5rem;
+      text-align: center; 
+      cursor: pointer; 
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 85px;
+    }
+    .method.active { 
+      border-color: var(--primary); 
+      background: rgba(99, 102, 241, 0.15); 
+    }
+    .method img { 
+      max-width: 65px;
+      max-height: 24px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      margin-bottom: 0.5rem; 
+    }
+    .method p { 
+      font-size: 0.8rem; 
+      font-weight: 600; 
+      margin: 0;
+      line-height: 1;
+    }
+    .btn {
+      width: 100%; padding: 1rem; border: none; border-radius: 12px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      color: white; font-size: 1rem; font-weight: 700; cursor: pointer;
+      transition: transform 0.1s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .qr-box {
+      background: white; padding: 1rem; border-radius: 12px;
+      text-align: center; margin: 1rem 0;
+    }
+    .qr-box img { width: 100%; max-width: 220px; height: auto; }
+    .qr-info { color: #000; font-size: 0.8rem; margin-top: 0.5rem; font-weight: 600; }
+    .dana-box { text-align: center; }
+    .dana-number {
+      background: #0f0f15; padding: 1rem; border-radius: 12px;
+      font-size: 1.1rem; font-weight: 700; letter-spacing: 1px;
+      margin: 1rem 0; border: 1px dashed var(--dana);
+      word-break: break-all;
+    }
+    .copy-btn {
+      background: var(--dana); color: white; border: none;
+      padding: 0.6rem 1.2rem; border-radius: 8px; cursor: pointer;
+      font-size: 0.9rem; font-weight: 600;
+    }
+    .timer { text-align: center; color: var(--accent); font-weight: 600; margin: 1rem 0; font-size: 0.95rem; }
+    .wa-btn {
+      background: #25D366; display: flex; align-items: center;
+      justify-content: center; gap: 0.5rem; margin-top: 1rem;
+    }
+    .note { font-size: 0.75rem; color: var(--muted); text-align: center; margin-top: 1rem; line-height: 1.4; }
+    footer { text-align: center; margin-top: 3rem; color: var(--muted); font-size: 0.75rem; }
+    #paymentDetail { display: none; }
+    @media (max-width: 360px) {
+      .container { padding: 1rem 0.8rem; }
+      .card { padding: 1.2rem; }
+      .method { min-height: 75px; padding: 0.6rem 0.3rem; }
+      .method img { max-width: 55px; max-height: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">PAYMENT LIHHZY<span>Pembayaran Otomatis & Terpercaya</span></div>
+    </div>
+
+    <div class="card" id="formCard">
+      <h2>1. Detail Pembayaran</h2>
+      <div class="input-group">
+        <label>Nama Lengkap</label>
+        <input type="text" id="nama" placeholder="Masukkan nama kamu">
+      </div>
+      <div class="input-group">
+        <label>Produk / Layanan</label>
+        <input type="text" id="produk" placeholder="Contoh: Rekber">
+      </div>
+      <div class="input-group">
+        <label>Jumlah Bayar</label>
+        <input type="number" id="jumlah" placeholder="Contoh: 20000">
+      </div>
+      
+      <h2>2. Pilih Metode Bayar</h2>
+      <div class="payment-method">
+        <div class="method active" onclick="selectMethod('qris')">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/QRIS_logo.svg" alt="QRIS">
+          <p>QRIS</p>
+        </div>
+        <div class="method" onclick="selectMethod('dana')">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/7/72/Logo_dana_blue.svg" alt="DANA">
+          <p>DANA</p>
+        </div>
+      </div>
+      
+      <button class="btn" onclick="buatPembayaran()">Buat Pembayaran</button>
+    </div>
+
+    <div class="card" id="paymentDetail">
+      <h2>3. Selesaikan Pembayaran</h2>
+      <p style="color:var(--muted);margin-bottom:1rem">Total: <strong id="totalBayar" style="color:var(--accent)">Rp 0</strong></p>
+      
+      <div id="qrisDetail">
+        <div class="qr-box">
+          <img src="qris.png" alt="QRIS Payment Lihhzy">
+          <p class="qr-info">a.n Cumay Salvatore</p>
+          <p class="qr-info">Scan pakai semua e-wallet/bank</p>
+        </div>
+      </div>
+
+      <div id="danaDetail" style="display:none">
+        <div class="dana-box">
+          <p style="margin-bottom:0.5rem">Transfer ke nomor DANA:</p>
+          <div class="dana-number" id="nomorDana">08xxxxxxxxxx</div>
+          <button class="copy-btn" onclick="copyDana()">Salin Nomor</button>
+          <p style="color:var(--muted);font-size:0.8rem;margin-top:0.5rem">a.n Jamilah</p>
+        </div>
+      </div>
+
+      <div class="timer">Selesaikan dalam: <span id="countdown">15:00</span></div>
+      
+      <button class="btn wa-btn" onclick="konfirmasiWA()">
+        <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></svg>
+        Konfirmasi ke WhatsApp
+      </button>
+      <p class="note">Setelah bayar, wajib klik tombol di atas biar pesanan diproses</p>
+    </div>
+
+    <footer>
+      © 2026 Payment Lihhzy. All rights reserved.<br>
+      Hubungi admin jika ada kendala.
+    </footer>
+  </div>
+
+  <script>
+    // GANTI INI DOANG SESUAI DATA KAMU
+    const NOMOR_WA = "6289699884625"; // Ganti nomor WA kamu, pakai 62
+    const NOMOR_DANA = "089699884625"; // Ganti nomor DANA Bisnis kamu
+
+    let method = 'qris';
+    let dataOrder = {};
+
+    document.getElementById('nomorDana').innerText = NOMOR_DANA;
+
+    function selectMethod(m) {
+      method = m;
+      document.querySelectorAll('.method').forEach(el => el.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+    }
+
+    function buatPembayaran() {
+      const nama = document.getElementById('nama').value.trim();
+      const produk = document.getElementById('produk').value.trim();
+      const jumlah = document.getElementById('jumlah').value.trim();
+      
+      if(!nama || !produk || !jumlah || jumlah <= 0) {
+        alert('Lengkapi semua data dengan benar ya!');
+        return;
+      }
+      
+      dataOrder = { nama, produk, jumlah };
+      document.getElementById('totalBayar').innerText = `Rp ${parseInt(jumlah).toLocaleString('id-ID')}`;
+      
+      document.getElementById('formCard').style.display = 'none';
+      document.getElementById('paymentDetail').style.display = 'block';
+      
+      if(method === 'qris') {
+        document.getElementById('qrisDetail').style.display = 'block';
+        document.getElementById('danaDetail').style.display = 'none';
+      } else {
+        document.getElementById('qrisDetail').style.display = 'none';
+        document.getElementById('danaDetail').style.display = 'block';
+      }
+      
+      startTimer(15 * 60);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function copyDana() {
+      navigator.clipboard.writeText(NOMOR_DANA);
+      const btn = event.target;
+      const originalText = btn.innerText;
+      btn.innerText = 'Berhasil Disalin!';
+      setTimeout(() => { btn.innerText = originalText; }, 2000);
+    }
+
+    function konfirmasiWA() {
+      const pesan = `Halo Min, aku udah bayar nih%0A%0ANama: ${dataOrder.nama}%0AProduk: ${dataOrder.produk}%0AJumlah: Rp ${parseInt(dataOrder.jumlah).toLocaleString('id-ID')}%0AMetode: ${method.toUpperCase()}%0A%0AMohon dicek ya. Terima kasih`;
+      window.open(`https://wa.me/${NOMOR_WA}?text=${pesan}`, '_blank');
+    }
+
+    function startTimer(duration) {
+      let timer = duration, minutes, seconds;
+      const display = document.getElementById('countdown');
+      const interval = setInterval(() => {
+        minutes = parseInt(timer / 60, 10);
+        seconds = parseInt(timer % 60, 10);
+        minutes = minutes < 10 ? "0" + minutes : minutes;
+        seconds = seconds < 10 ? "0" + seconds : seconds;
+        display.textContent = minutes + ":" + seconds;
+        if (--timer < 0) {
+          clearInterval(interval);
+          display.textContent = "Waktu habis";
+          display.style.color = "#ef4444";
+        }
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
